@@ -15,53 +15,79 @@ const Hero = () => {
   };
 
   const techStack = [
-    { icon: <SiReact size={28} />, name: "React" },
-    { icon: <SiDjango size={28} />, name: "Django" },
-    { icon: <SiTailwindcss size={28} />, name: "Tailwind" },
-    { icon: <SiJavascript size={24} />, name: "JS" },
-    { icon: <SiPython size={28} />, name: "Python" },
-    { icon: <SiPostgresql size={28} />, name: "PostgreSQL" },
-    { icon: <SiGit size={28} />, name: "Git" },
-    { icon: <SiVercel size={24} />, name: "Vercel" },
+    { icon: <SiReact size={26} />, name: "React" },
+    { icon: <SiDjango size={26} />, name: "Django" },
+    { icon: <SiTailwindcss size={26} />, name: "Tailwind" },
+    { icon: <SiJavascript size={22} />, name: "JS" },
+    { icon: <SiPython size={26} />, name: "Python" },
+    { icon: <SiPostgresql size={26} />, name: "PostgreSQL" },
+    { icon: <SiGit size={26} />, name: "Git" },
+    { icon: <SiVercel size={22} />, name: "Vercel" },
   ];
 
   return (
-    <section id="Home" className="min-h-screen flex flex-col justify-center bg-[#050505] overflow-hidden relative">
-      {/* Dynamic Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 blur-[180px] rounded-full pointer-events-none" />
+    <section
+      id="Home"
+      className="min-h-screen flex flex-col justify-center
+                 bg-[#050505] overflow-hidden relative"
+    >
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 
+                      -translate-x-1/2 -translate-y-1/2
+                      w-[420px] h-[420px] md:w-[600px] md:h-[600px]
+                      bg-accent/10 blur-[160px] rounded-full pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-8 text-center relative z-10">
-        
+      <div className="max-w-6xl mx-auto 
+                      px-5 sm:px-8 lg:px-12
+                      text-center relative z-10">
+
+        {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, tracking: "0.1em" }}
-          animate={{ opacity: 1, tracking: "0.5em" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
-          className="text-[10px] md:text-xs uppercase text-accent font-bold mb-6"
+          className="text-[10px] md:text-xs uppercase
+                     text-accent font-bold mb-5 mt-5 tracking-[0.35em]"
         >
           Welcome to the Hub of
         </motion.p>
 
+        {/* Name */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-6xl md:text-8xl lg:text-9xl font-black mb-8 tracking-tighter text-white"
+          className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl
+                     font-black mb-6 tracking-tight text-white"
         >
-          Abdul <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-accent/50">Rahuman</span>
+          Abdul{" "}
+          <span className="text-transparent bg-clip-text
+                           bg-gradient-to-r from-white to-accent/60">
+            Rahuman
+          </span>
         </motion.h1>
 
+        {/* Description */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="max-w-2xl mx-auto text-muted text-sm md:text-base tracking-[0.15em] leading-relaxed mb-16 font-light uppercase"
+          transition={{ duration: 1, delay: 0.4 }}
+          className="max-w-xl mx-auto
+                     text-muted text-xs sm:text-sm md:text-base
+                     tracking-[0.15em] leading-relaxed
+                     mb-12 font-light uppercase"
         >
-          Full Stack Architect building high-performance <br className="hidden md:block" /> 
-          digital solutions with <span className="text-secondary font-semibold">React & Django</span>
+          Full Stack Architect building high-performance
+          digital solutions with{" "}
+          <span className="text-secondary font-semibold">
+            React & Django
+          </span>
         </motion.p>
 
-        {/* Tech Icon Row */}
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-10 mb-20">
+        {/* Tech Icons */}
+        <div className="flex flex-wrap justify-center items-center
+                        gap-6 sm:gap-8
+                        mb-12 md:mb-16">
           {techStack.map((tech, i) => (
             <motion.div
               key={i}
@@ -70,7 +96,7 @@ const Hero = () => {
               animate="visible"
               variants={iconVariants}
               whileHover={{ opacity: 1, scale: 1.1, color: "#6366F1" }}
-              className="text-white cursor-help transition-all duration-300"
+              className="text-white transition-all duration-300"
               title={tech.name}
             >
               {tech.icon}
@@ -78,33 +104,38 @@ const Hero = () => {
           ))}
         </div>
 
-        {/* Action Buttons with Mixed Gradient */}
+        {/* Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="flex flex-col sm:flex-row justify-center gap-6"
+          transition={{ duration: 0.8, delay: 1 }}
+          className="flex flex-col sm:flex-row justify-center gap-5"
         >
-          {/* Primary Gradient Button */}
           <a
             href="#Contact"
-            className="group relative px-10 py-4 rounded-full overflow-hidden"
+            className="relative px-10 py-4 rounded-full overflow-hidden group"
           >
-            <span className="absolute inset-0 bg-gradient-to-r from-accent via-[#818cf8] to-accent transition-all duration-500 group-hover:scale-105" />
-            <span className="relative text-primary font-bold text-sm uppercase tracking-widest">
+            <span className="absolute inset-0 bg-gradient-to-r
+                             from-accent via-[#818cf8] to-accent
+                             transition-transform duration-500
+                             group-hover:scale-105" />
+            <span className="relative text-primary font-bold
+                             text-xs uppercase tracking-widest">
               Contact Me
             </span>
           </a>
 
-          {/* Outline Gradient Button */}
           <a
             href="#projects"
-            className="group relative px-10 py-4 rounded-full bg-transparent border border-white/10 overflow-hidden transition-all duration-500 hover:border-accent/50"
+            className="relative px-10 py-4 rounded-full
+                       border border-white/15
+                       hover:border-accent/50
+                       transition-all duration-500"
           >
-            <span className="relative text-secondary group-hover:text-white font-bold text-sm uppercase tracking-widest transition-colors">
+            <span className="text-secondary font-bold
+                             text-xs uppercase tracking-widest">
               View Work
             </span>
-            <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
           </a>
         </motion.div>
       </div>
