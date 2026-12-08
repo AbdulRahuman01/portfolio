@@ -17,15 +17,23 @@ const ProjectCard = ({ image, title, description, tech, url }) => {
     >
       {/* Image */}
       <div className="relative h-56 w-full overflow-hidden">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover
-                     opacity-75
-                     group-hover:opacity-100
-                     group-hover:scale-105
-                     transition-all duration-700 ease-out"
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover
+                       opacity-75
+                       group-hover:opacity-100
+                       group-hover:scale-105
+                       transition-all duration-700 ease-out"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center
+                          bg-gradient-to-br from-accent/20 to-black
+                          text-white/70 text-lg font-semibold tracking-tight">
+            {title}
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
       </div>
 

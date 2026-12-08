@@ -5,6 +5,8 @@ import ProjectCard from "../components/ProjectCard";
 import project1 from "../assets/images/project1.jpg";
 import project2 from "../assets/images/project2.jpg";
 import project3 from "../assets/images/project3.jpg";
+import fixanycars from "../assets/images/Pasted image.png";
+import ummulquratvm from "../assets/images/Pasted image (2).png";
 
 const Projects = () => {
   return (
@@ -33,8 +35,36 @@ const Projects = () => {
           </h2>
         </motion.div>
 
-        {/* Cards Grid */}
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Client Work */}
+        <div className="mb-24">
+          <h3 className="text-xs uppercase tracking-[0.3em] text-muted font-bold mb-8">
+            Client Work
+          </h3>
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ProjectCard
+            image={fixanycars}
+            title="FixAnyCars"
+            description="My first professional project: a live website built and delivered for a real client business."
+            tech="Next.js, Live in Production"
+            url="https://www.fixanycars.com"
+          />
+
+          <ProjectCard
+            image={ummulquratvm}
+            title="Ummul Qura TVM"
+            description="A live website built and delivered for a real client."
+            tech="Live in Production"
+            url="https://www.ummulquratvm.com"
+          />
+          </div>
+        </div>
+
+        {/* Other Projects */}
+        <div>
+          <h3 className="text-xs uppercase tracking-[0.3em] text-muted font-bold mb-8">
+            Other Projects
+          </h3>
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
           <ProjectCard
             image={project1}
             title="DataWise AI"
@@ -58,6 +88,7 @@ const Projects = () => {
             tech="React, PostgreSQL, Git"
             url="https://e-commerce-web-application-blush.vercel.app/"
           />
+          </div>
         </div>
 
         {/* Muted GitHub Link */}
